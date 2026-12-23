@@ -107,9 +107,9 @@ h3 a:hover{color:var(--blue);text-decoration:underline}
 .top nav{align-items:center}
 
 /* Project pages */
-.case .lead{background:#152c52;color:#fff;padding-block:36px 120px}
+.case .lead{background:#152c52;color:#fff;padding-block:36px 40px}
 .back{display:inline-block;color:#a9c6f5;padding-block:8px;margin-bottom:12px}
-.stage{position:relative;margin-top:-84px}
+.stage{position:relative;margin-top:36px}
 .sound{position:absolute;top:16px;right:16px;font:inherit;font-weight:600;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:#fff;color:#152c52;box-shadow:0 2px 12px rgb(0 0 0/.35);cursor:pointer}
 .sound:hover{background:#a9c6f5}
 .film{width:100%;border-radius:10px;background:#0d1d38;box-shadow:0 16px 44px rgb(15 30 60/.25)}
@@ -129,7 +129,8 @@ h3 a:hover{color:var(--blue);text-decoration:underline}
 .next:hover b{text-decoration:underline}
 
 @media(max-width:860px){
-  .hero .wrap,.about,  .hero .wrap{gap:36px}
+  .hero .wrap,.about{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{gap:36px}
   .about{gap:0}
 }
 @media(max-width:860px){
