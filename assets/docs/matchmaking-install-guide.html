@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>התקנת תוכנת השידוכים</title>
+<meta name="claude:search" content="דף מוצר ומדריך התקנה בעברית לתוכנת ניהול שידוכים מאובטחת למחשב Windows. מציג את חלון התוכנה, דרישות מערכת, ושלבי הורדה, הפעלה, סיסמה ומפתח שחזור עם תצוגה מקדימה של כל מסך, אזהרות ושאלות נפוצות. עיצוב נקי בכחול כהה ולבן בסגנון דף תוכנה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1230);--soft:light-dark(#eef3fc,#121b42);--ink:light-dark(#0f172a,#eef2fb);--ink2:light-dark(#475569,#b5c0d8);--navy:#14245a;--line:light-dark(#e3e9f3,#243163);--acc:#e8455c;--warnbg:light-dark(#fff6e8,#2a2112);--warnln:light-dark(#f3d9a8,#5a4520);--warnink:light-dark(#6b4a12,#f2d39b);--card:light-dark(#ffffff,#141e48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Heebo',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:10px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.lead{color:var(--ink2);max-width:62ch;font-size:18px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,54px);font-weight:800;margin-bottom:16px}
+.hero .lead{color:#c9d4f2}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pills span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;font-size:14.5px}
+.pills svg{width:17px;height:17px;flex:none}
+/* mock of the activation screen */
+.mock{background:#fff;color:#0f172a;border-radius:26px;padding:28px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.35);text-align:center;max-width:400px;justify-self:center;width:100%}
+.mock .ic{width:58px;height:58px;border-radius:18px;background:#eef3fc;color:#14245a;display:grid;place-items:center;margin:0 auto 12px}
+.mock .ic svg{width:28px;height:28px}
+.mock b{display:block;font-size:22px;font-weight:600}
+.mock small{display:block;color:#64748b;font-size:13px;margin:2px 0 18px}
+.mock .row{display:flex;align-items:center;gap:9px;text-align:right;font-size:13.5px;color:#334155;margin-bottom:8px}
+.mock .n{flex:none;width:22px;height:22px;border-radius:50%;background:#14245a;color:#fff;display:grid;place-items:center;font-size:12px}
+.mock .code{direction:ltr;font:600 17px Consolas,monospace;letter-spacing:.08em;color:#14245a;background:#eef3fc;border:1px dashed #b9c9ea;border-radius:12px;padding:11px;margin-bottom:16px}
+.mock .box{height:62px;border:1px solid #d9e0ea;border-radius:12px;margin-bottom:14px}
+.mock .btn{background:#14245a;color:#fff;border-radius:999px;padding:11px;font-weight:600}
+
+/* security */
+.sec .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.feat{background:var(--soft);border-radius:18px;padding:22px}
+.feat svg{width:30px;height:30px;color:var(--acc);margin-bottom:10px}
+.feat p{color:var(--ink2);font-size:15.5px;margin:0}
+
+/* steps */
+.steps{background:var(--soft)}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;background:var(--card);border-radius:20px;padding:24px;margin-top:16px;border:1px solid var(--line)}
+.num{width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;font-size:24px;font-weight:800;display:grid;place-items:center}
+.step p,.step li{color:var(--ink2);font-size:16px}
+.step ol,.step ul{margin:6px 0 0;padding-inline-start:20px}
+.step li{margin-bottom:5px}
+.tip{margin-top:12px;background:var(--soft);border-radius:12px;padding:12px 16px;font-size:15px;color:var(--ink2)}
+.tip b{color:var(--ink)}
+kbd{font:inherit;font-weight:600;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+
+/* must keep */
+.keep{background:var(--bg)}
+.kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.kgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.kgrid.two{grid-template-columns:minmax(0,1fr)}}
+.k{border:2px solid var(--acc);border-radius:20px;padding:24px}
+.k .t{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;margin-bottom:8px}
+.k .t svg{width:26px;height:26px;color:var(--acc);flex:none}
+.k p{color:var(--ink2);font-size:15.5px}
+.k ul{margin:0;padding-inline-start:18px;color:var(--ink2);font-size:15.5px}
+.alarm{margin-top:20px;background:var(--warnbg);border:1px solid var(--warnln);color:var(--warnink);border-radius:18px;padding:20px 24px;font-size:17px}
+.alarm b{display:block;font-size:19px;margin-bottom:4px}
+
+/* faq */
+.faq{background:var(--soft)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px;padding:0 22px}
+summary{cursor:pointer;font-weight:600;font-size:17.5px;padding:18px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:'+';font-size:24px;line-height:1;color:var(--acc)}
+details[open] summary::after{content:'–'}
+summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
+details p{color:var(--ink2);padding-bottom:16px;margin:0}
+footer{background:var(--navy);color:#c9d4f2;text-align:center;font-size:15px}
+footer .contact{display:flex;width:fit-content;margin-inline:auto;align-items:center;gap:12px;margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 20px}
+footer .contact b{color:#fff;font-size:17px;font-weight:600}
+footer .contact a{color:#fff;font-weight:500;text-decoration:none;font-size:16px}
+
+
+/* top bar */
+.top{background:var(--navy);color:#fff;padding-inline:max(5vw,16px);border-bottom:1px solid rgba(255,255,255,.1)}
+.top .in{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo img{width:34px;height:34px;border-radius:9px;background:#fff}
+.ver{font-size:12.5px;font-weight:500;background:rgba(255,255,255,.12);border-radius:999px;padding:3px 10px}
+.top nav{margin-inline-start:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:#c9d4f2;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:10px}
+.top nav a:hover,.top nav a:focus-visible{color:#fff;background:rgba(255,255,255,.08);outline:none}
+/* app window */
+.win{justify-self:center;width:100%;max-width:470px;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:8px;background:#f3f5f9;color:#334155;height:36px;padding-inline:12px 0;font-size:13px;direction:rtl}
+.bar img{width:16px;height:16px;border-radius:4px}
+.bar .ctl{margin-inline-start:auto;display:flex;direction:ltr;height:100%}
+.bar .ctl span{width:44px;display:grid;place-items:center;color:#64748b;font-size:14px}
+.screen{background:#dfe5ee url(data:image/webp;base64,UklGRpg/AABXRUJQVlA4IIw/AACQ+wKdASqEA18CPsFWoEs5Ozgsr3Nr82AYCWduZYEJap8kbofkxELX5YrTbzz/CeG/9D4oPqH+J9G3yw++42t9gj+oeNfzd59/n/foXPYa+aF2h9F/13e72KtQ//v+p632sP5Dqv2AP//7ddz+4Y/wP/3+lb4Z/wf/7/vek/4j/Z////X7Zufv8b//8lf//zAf//rX+Af/Ov7QMdR3Pf98X8AdmeHJrCT9uP8KYtkjbjSO54zZ6V2eypm2tPLUdr92ZMQWpJ+CL64w/kcTCVRYeRLOqICtsaqzunI6XgdLurEd4yHlJWbubYsIx1r1dfshWKV3DW64U84yzIrA+RRDOyZTgXS4fN7POttQ+QEk9pnJ/JQM5a89Xeuov/9a4kEzIu7WYB6qA0m5uG4jzUKozkcEczVsOw2jfzxGZs+dItNQ3Y53VwZr6rFWmlaFyY6QJLv8RNfuG/fQ8WuTY5QgjDSurBcImFjCqTUc9XAFdQ4/23pixHNG9XUwY5xQR3KEZKlg+349O1LSSe06bF3eSFO4khplNBcBmC/tU3HP9gXn4rDX8EzAmKEqAL+CXGxDd91kyzhLVhM18iNoaHwHo6WGdrE/cxEidsrODYyY4xO4Smeiq6Ev805HdOB3pWB+uvwjOA2TCqmH8AUUR4DGBzVT7FCYsI+icei+dyrEUqKDDYB8iU1eELmtzGOqr/bgI78MXM6G/qNGiY42inzL7rCFEkXpsFppB8TBUgFRkq2zk1uxWIKywQ9Jqw76ekd6RfBrG4f/V92ddrQvUqrnkiOWL14VyG+nrkrJ6oShTfMgh23xVfH/lqKPeAdL0PNZd84RGVqQcqkA78CW8k1zZ3GXLCHslOrWBjadG6RlVGFVCP/8zNRQSo0/rqf3W7Jyl9y1dIzXZR7NJ63KxJbByyhf4AMHzbkubnJ60JuUz/YrtjX+g6ATWFsJlyfrBDzJnU44C3B1dn7LhfnGMSuNcUfwd68HNYzjeVvZu81D8XAVHjBv733Qq0GfG5ILlfBx5+BCJlGnipZaGcXoBEC0TZZcobAJu/TqauoctDzz13ZyKgXAVwkxGacs8xM/ckrBPYb948uq80D/MQg4i5RL8/8MTRZ/3vx+SCGdj6GF+SGSt6rXxVZQLlGSVVBoEZMUSQZ4+Vmg+aFBPi9sierMsu++QpTXsL0y4fb0C6Jh5OC4RfY0wNEczcu3QicbjNdHuXD6jSWTOil38lAVDfJy2zaAN46qi1EkW0GJkylGTfXyioebsjlA7DD0p9sM1FA8dJKYj+Lh0IwvUpjncY2jeV0Wn823cXTsPVQNOqtkm9dXDjmZcm5eGtI+v/FgFiwB/JeJYGd0dGEJtcrMOGY3U5k6Pg6CWx/HVzlfCsyAK4zv+0U5yHCfIyhJYNbxWZ+l1hJ7F+rOXyN4BoHFe2GLXkxz0IHtVk6DVnZkSp+l4IVSDqh0/xYskjdJ82fAmftuuu5GK8GMWQ8jkxEJdL1qSaO/qkZnkjRWKzObF1zgBYn0d6+b5IVQ/Maz80e2iWTV8DtXzBiN54Hz2X1F5rE2p7ew6u4BVzpLd+PQBeP2S71NuLpwPluPP2n0vsY5cyCwgHdtlSw6OgMpJH078H4wqrZuQ7C7qbfLALR0LO3sGdjYKyCGgfQKke5IRU4rwlGojUmDr0qe2XmTWBfM8eKfu/kf+uHFftR8/EmEey5shaodxggdFSJouYtg5DDyMpmBUz2hjblseIs47uTjt36elkvWm+XXyqM6XczSAgtp1XiLqvbTpEvdyhsYlRrLBhd8GKE6LzxxXLL2GKLtaOE7YwGIUtWoZHVbEJyKVM49SEO52uZKZliYE/GyUdx4ju30+d/rnFG0Ne3CSDuAcxde4UQ8ZqLp7RIjXeh6XJAY20NOl7dWA+5i+5/+zi9t0t/u6EhRrh0ATOFHynNzHYWe0cyCxqjjLwqSyUR/qsCcCmlDic8y95ipx8L7jf/QNWHaDZ2eWjZKRRTOXQFhoq7/0GvpF6xnP0RLFxeUEvnnnwOU2ZJbMBAhGzah0GOWZx7NNw8PO6y7k1Zmb2Xlox8u+TXigz4VMf0meQUVKVvRkglMBcKfLHk0obhB4zkH3fM6gXYl+GlSwMoHzC/YNlQbJ4CjVHQ4hngKqsq0xqTurVlmi7MvzeWOum8tZk73QptOf7XVDP7e9AU5HHVzYTjDWamg7Jkej5pMOYZdJpIsXpy9k78LRG2DN3RimMRJCooxEaqGJ0DF38PULo3MMOPVEXmXBhO6nbxSKMXBlnYrfiubYtJ41fF535MUOc7idxu1PE+MFxAvI4S1qVQZgrmWaaxLVF3986+pU3qyxUyLvZHSjIRpMcvxm+diBiQj6pCtMQe1PbkoFW2jcdM6aqhzJKBdXGO+zbTqjcGVV2AGMhf6dPlidYNSwOrhelx0snMJM/0SCahzINtPg1qu+8vtG2gDFRA4sN4Yb3FLDT90aL2ilWDZlZIubnnU0gpiYryFXlBuNACQbeBfWu3m4o/aP7b2N8hSkVOQGQkH8GSLW63IoHhq0QkcE1V6I5FjOEeQrg+O/o0I4R1LVGA64yBMMDep2Ztg3FWXwUvjvojStU0XwMAeeTMZuP7OuDDgvi02YNOM7nyNFpZcZCgHVWCSSL1EsbRAc91MEZ6PFwftMUQEyDaDMxHRunfY0m9pmYdXAMi50jEGnGjLf1/N3aJ2o4nkNBYBQ8NvgjkVGiUf3v1hsKjR5AUZF8BUBxFqIpUE04OZrH9BbCd84AGyYBWeBPYo6mS7UFyrlS5ytjXmVQu+94V1i2OCO+5DNkOLxUXgNQvFOu8Lg1faqsUKZrb1wd1tv4IQGYZcGF6HoMowuaT2WbwPw5uZceeVn2RVWhpsrkr0wijCrADT3JJdMfHNjmisCikcGK07+H5k7BBpZzblEFt5AgCsWM8MMzzXf8aNnOTxX9LIbNBszbCPxKfOyu43NcvgrUeiXjNvaekJb4Gm6CYlqa/0X+pGWc1sj1rQxXNIilQV0O9Vb2SGFFcyH89RZLA30j/e9rrg6iihgL61nLOocTegtFZ3GfXfeYDSoWSQ+qMisw8UiM7/Kimy/HR77YuOAFWDV9C0qm4dfpUmZ8Ay+iiW+uEmceHiRCnvp60W1n8561mEiWWqHyAOUFdERPgIQWjunMIW6wYcZURMZPVw/fjCk2jv9DDLj7D+qmAOJjWardXRP6F/FUlo/51PGwhqJSK1eHwuEg9CL8ZE7cG4dnRq9NzkWCP59rFsh+SE4Nj6oQrwNSo9thFxRMMYCwY/QgPzMxwqqDpj5xo5RAKWhkAp4wirRd6WIjqz8UsS/HB5ipLObMca9vhJHpGU23l1vrosMDUI8xWrIXDKyBGayUN8BcIguStmXUg6qdgKX909idKZMP8dh2goFV350zjk6zW/74/PmBiriu4rT8m3/JgtZUITq28pLCeT/sL3CRaztFlvwnX36ORgU42tCoT2qUlz1QOpFcGQpNSRv+7OAHQcNHGJTz1HTb2B4Z2zTiwic6zZpDnOf8q7E13lawX132lXYE4Fo9hGRhPfaOwXBQrwJ81vJjV4xbxECrDNv9VBJM4MlpJOt4x0PfltXww4d9ZJMD6bg7GCsuKq0p0Up7nmI4CjJTmGwnpo7D79BqTs3ZvbaY7WXxQh0lSV1nuWLXmn+QugPTXMjWBUEHgCAlNYKmgO7lmrgWmLJq8jpUhuKreXseI3TXZ0+ebfEk5PBXxdM68tJqErYPact4lLu+RVPkIYdfkuFRronJvQ7+imps141ii7fQCsv6DP1osioSZP3poqqsVheooHI7UtnTxLzbXs+o2h4eUO9p19WKBK8c3s344jCdkECqmhNnEkrRUh4hiFxvTzQ1it4Y8lNjqoYCw3vB6vOL3dqH7v1Hd4ZpU0LFFMIc9H8BYkFDwDYEq5e5imK/fOK5TL9+XfSuzUeUeVZxCIb1QMigVSXj1F1zhUZn8FHvhO5GvQy2W8H/eBRMQ+RaCZreaOUNDK22yxrMwCto7IqoJOvUyaQ04QMg7+d7MVW6upPZGKqzPzcvUs4MbDCH/j1x6es6uaHHL1bkj/Sv3vQ0nMbVeN+3ZFiqz44pu3oRlx4cEXptzjBugg1gN4mHbV59pMAgUmnmmqMa9/+rZ/MUZ7bWDNL/k01kA5VPXnPL0BUm9Qb6LHT0+uI4vC0qG5bbpjjSRHSAoL1JXn40yS3SZqEcmucDMCDW2rE8IpHvXMnMZyHrtbOB7pias+knGh/5GQ4Nj5SOAbS14Ycpgev8BOFUC/uJH4bF2j4BPqziktHLQX4CpYNy3kL3tfdYBxExEsapwkNc3mnusgB1QraJ42bEYK0IV5pIP8BVA8Q60uDm+lungqeFMesZEO656B7nKmBPAbPlZqYXtpB7my7awSX9lK6sCzuwAjfnQ2LJ77YCA0ALLQwXSbnKdOGA/cX5YE+vQM2n4tXCKD+Qsxx4WZ1ZHnJAyeSi8vmENnyAApavspgYsHJ0SwcojFZW2YKdsrlZAK8YHsSJcuTdqecvV7qTW7DM6lUCpJ/V8yGp+8FVHEvoFVpxwGGRZVErKPIFgZ2prEBybJFU4ZlhCUz4wkq6c3UjKHL3/+/2QM0A9DsRvcm0nMuVNcqqcEL6iqpdWlQbv8kmO/eD500/y3cmrCK/v46SbxVeSs4yA/Xiw/oIYnPKp6PC21kP1cNLtyb23MD0WRns1ccwtj5fYeEzFZRMpKSpyB1EMAzfB7WqHuP1nFLWm3lpSd6l3TS7HvJJGgCo0lfwLj3gAdlUZrOX4qsE0W7em8DyXQPosvEE3pzmujwSCSaT9YFx7pjmxxX3eg9WGPYJ+ZYRNDy/wIrMPxtk8s2M9/pcOANSmnSvPY0aUcUvjqZomJnk9G+2Jd3VWPpg0xQmabL8LCwhT2Zg+aUaFhVKMG4xwHxAnPOXDc4Mz1M84u10P2hjWyugY6Ygdqp4jEUUZsloup/HcMP+4TcxFo2RO4R5as3Rkm7qL4w4czT7bRBCOcL7RSIGQ0GmRkdROzxKB0gOFiCQQT3+S1Lz6htd5JI0rQSVYoz1KNYA+jNJl0M1mFbgbUBwI1syZWymG1iAest6tVod2tT/uQeDHfChDrKJnjQFvH4QK4uvh8Y7WHwUHZAvAURY6slXJcT/E/8vblpBsUPNTu045rmT23fC50V6D04x6feGdEXtR5kHpCkDlYScK2IKd6YfYXEPO0enIKov69unpVmIrCaOY1/AzTjTDy8J2EicvTqdpnb4zsh5mmswmp0HRyyPI6Jnb+uibOfTGK5HP0qxZNwaH8TOzkIc3IJvJptSflBZgvblVDVjD0EgiTbEGz8iAKVd8Ij2usFxlS8UX35tkNRFlJqLaEwDPaVWE4uLJsnLwxWAxSEw7tom3lWA+jAQcYAna1dlOrVvcx9HY3+cV8YLJb4qkU6FHGK3TWLVYfYDoOXwAtng0MHc1CUM/tpzSdfBhHIW0JJO04UyvjqMEqL30RxRASqZ5iB0ZGHjxc0jpCPI1rwpoWFjjH+O3WlT1vzw0Rj/G6a+cf02obv5mojm0/6KkMm7shxEWTaOKCgPyhkpJldiOfs5+m0V76ENv2NLo0BW1a4yPAB7zmM9doe19axf9WMKSU+/HH0KojtjrPVie9m3mLWV+uXSoElmF4LBkqtSdbeeQHbz5ALx6s9LZ0X6R+X42P+c9bXbF2Z39h6k8lL1BcrumyfLx2EVPegROhE4HkuLyOboiV1mps3M4ww9CFIBU6nUwfl/Bv3pXYPE0LxDdZgFhfp4wfRBOGNe4zePPXNsNIHFbbmpnE3d40WdoLF8DlSsLrHif7u3xhDjxhI9JuMz7Vjnz4f/VZualubgSWQH5P4rYiubpC9/X1M6iAT4lupnp4SeMDtdR61BDUoVri/QtFSqnjst+N1NuG6jNSpRd5HlxvCeirHvRmm5PUdymHczV5sNsBy3YjfPTO7f/HPSabImbC9C75ujzEMlHRdJmL598SPowujXFaEJi7j++GpQJ5wwWWr/owwPJKRgQDEmQeTGd5jHKE7o82u8EUCwbwIOplqE+0gm1gpOY648+4328tVRhhQLnkZkKZDNy9iGxrZj1GIfPdd0MKegCMDh7IeW1XxQ1a0HNI8dKJ/eIjVY79FarwD9b34ZXh/YdlbAafaWSVZ1HBoDUPsLMR+pXc1YxpI3XXA3YKNPG7igofTPhyagIjogwzfymHiTuyz/wXDm1L2nslZwI6sCXyByyXRm/Hf7o2xkxlZgb29IS+1u+8I3DHY89WObuKtPsahCWVaYicQptl6gAaeVz13anfJfDl2fonE4wqSKT7rM62I6Hd7VhZIo4EdJ22yedMoHPkQN7a0TVX2YfSHLssgydvS59A14ssBfwBivrEYMXrSWuTc9IN44r5/ahm6rkSu8lgwdoBF8SnnwhGgrWt+SeG7CdNko8d37JFfnzDO9HzpkMU6ufTydl/E/k4ac6rlMU8foQJNi67CoLhvno6CRCPcwk5qw0layWKS4iZJ6QSs9Aoimgb2hbBcxthAmPAI1hO1FhG8u1nVbbNzbGZFFPVNSAMRVwwSvLCqxGs0N1LRGlE1GQcSVTy6KOClAHA46GXsEoMqHpBufVF+mxBn53ObP9mzgULSWwH4KD7aPNfOoh3S99CFTPHWzrc4odq/I50xJm07Ziu0w1Z991bdcnXnJOiCUXjrbEzNXRFIHEvgQYxoa5iWrDJGcPYrk6we+r909J8cXDNvM0V4/UotbRFD5hGjM2u3cO/yT9W6/qC/gUGp+D8JLkaQK9hRLVSIN6d0c7cwRAkIIFaR78lPeXM+9WjOqfWNEkT3Kn1/X4zWNHlnXp6y1lkA3444fsJOfg6aAQVQtszhZyeIcIRMc7fEjwGC9dUUfyRvLxiP6PnLu4Kd1dksuAhXvXjx6H/oNVdidW/P4O809IYIFS03hnkkMbTgK6hgE81mtZgVSN8HmsGtyuZIpTU3kANXZHETWJW2hwVcPRG90y/FYcySIo0swEmZOkLtI7Wa2zZNkmnRn8nnJeToFc8tOSMk/x5cANIDZFMyut79gn/bSdM0fjAhi7WuALj/2dZfzMQ21v6oRP6fyBxGiBdHonfaMqfukfWz8/dL5lUr7J90LwFCkq6k9Updurt0FIfWw8nsDikoCc5e5rcdacV+T3b5/VV1QNFdO2T0cFj4lnXwmLp5n9S51Sn63a3xzHZnuAXyBsS8cigxbjAs7690Lw6WDcmMPbpRT75RXP5WxFRbCGZSl5b3modbc/+q31vfHcMAgLaSpp+WKjlhuLdmDCLCEpOSbDlL0BOLKgsYTaujg55fy1eHv7JqoL6ySdnA0DqcuIEhvpH0nSmCKBh3O7axSxGfYXMM14cd+qvrScD7QK5Z0AVBHR0kWHvilLBqMFKhA7TScciUGbxVW+4H+Xbm/yD6S8KEmdJgJPRFeYa5UpdikiTRJR7W7pXhGgFhxFGb9SC6n+eifIS5m7YIS9gC8ZiGYDFap4gck1yVsM++sUwppjO2sVcVxCcvpax1fIJW1vR2iLmCgeZQHz7tVajyD4E6Enxec74tZzezrOjHuVNp8450y00NBNgnbqTlGwwb5akdySNEy9fg177NmHfcmrGxaWnXVkxi7XGmFVKp1WtM4a9g9+hhltO6WssYgMELnZsvxfFbDPGI918Dn2bymnP9Nl/4B/Vk9ZuQ5TtHmxog42Vq8vm+Z9A8K1S3CQRvtBeIn8dkFuWxaPEOaGlIhBwwdffUTMreWpTK4w1NdedwZ2RBOJGb6Rhy0j+P0aC76+0n13DzZ1976K/NxVjUy0spy7bJkNfAXJfwfV1RGJgViQ1gQ9yqExe6FOnRnbUv2KlpfTqgNrIHq6vYIHmSWH7pJ2EXxTiLijNiP6qgjfijw/S4MLqnL3ATU1SvyYre71WvA8/RPJnK20Xa9fI6NefOfa9Azkhymajl6zQHj3JGm//xLLiU0Lii3yqIg97AmqJn1Suu6c/Kmejg/Oo5dQ4i1LWQ4JCq2LlwI1OWORDYwyl8LmOSecAcF6onnfHP9Pa/06SpdTkDHzDfHZbg2C2TGr4nbL5Qlxp5qkikGHHbxFqmixgfSLl8ontdhjEKzsttZ4+Ghwk609xSYAA/vlQ52JKc4Sez+n6hW+VZvnJLdbKcQuRR/F6gvXfMm262xSYD1vvFG0oeBqLkQwabGP8eXC1uxZE/mdli3SV7ttVWu4ZBjMosjbtBr9s/Mi8C3IEuZgecPdKU3Wpvk16BnvoOaaL5qbWOjxJlYEL2z29zrwbnRj+bhybT9Yn6yC8TX4FRwWQbVkyudzGy72Mr4ec6dIxQ7XWuALgSn6NqALybh/LuGs+82Q77OFdP6tOB6fuLpKEZsPjk85YeylSN0WVxxT8l46/+uhOxiZNs7WuzawmwmvFJ5gokvEdP4qT0RScIqrO0kwb0aHdfmwjYpJNgH993+N5Zcb+SNX7ku9StlCkM+xMNuzLqijC9Wv0W2SnD1Ge8LTBYmWph+rpW0WC3TI1bPcamQBPtEmpI26SvyRsajnQqFn6X3YhuMsMiSdTeBDreLh9Z2MKKxEFElL+LjcmXRHQCeVC6SIZ8e3NKMO12oZ+yQlScGcdEjSMymhK4U0osioBQMyVw2OdVf7D288i1ob3+mZOeXeGhRTYvexcoP4jZjY+5KxGXPxeeAaoo3MgADpFeqK0pK1bv+vaRoLii5La0k5YexZlHcmiQT5TJqDx3wakGY6yxnsbMTdXAE1L0561Htu7NTujctgeJGcyyw0gpOsh7iztCfdURy7L7eTpADHAu6WwWva6eIGcZ9fbzvwh3bdTW5MDXHMP3tfnJrLmjfZYoL0ZLAXUuQmtPld1FhyB+2cNWXBxLSZB4CTajTjgmAoZmdaRjGvWoN9egMwA7Yt6aktYRpeNtNUGX8EKGxCK4QMpA9TrqGqnLIFxZvUjs74W02BpyYYpM43WANSF7BQr/vIPdyjxu3IautlCzaRCiz4mzCp59Li3FWZS8iP5HZ2sjPasAD/FMB4aSlKkAO70lAZAOxzf9OBuspHYa0rMK1rnrmlnk0xzHyIj5tcASply+w2Y1zqgPkkEIaTgNktuHLw09VafMKCbRQSyx6OYdRGMlpSOvDreL3EIA+KqvcFUui91uOd3RTzXvUBJ1EviIaIWU9MesukdRmxczWiIu0rgALtuFhVUtKT0CUSTQCa1C8LVgRM+OKDeaLry+XkWmzcgY00xQMSRRMUOEfL9JaZpEf+VgjkJF+gYooNQA+JROXgVGubRl7XYBuugmtGTbmLYAMkc5i++PkVvrCn/XA9zynrCg3KtTbnZd0sJVBZZXXzs68uFlhaB2gq5j/wsuRxkCm/fEIU7UPEpnfIoOTvDUfjNJHjWqjlZF85rIpGiPnTxQ8V2KPhGvRWfflbNBRuabyrJWU66naaji7nkTIWamu8GQATvJOWeKpi2Hj4mFHVxGDDB2fk6FhWgKAfjT1jrUxSJ11p2C0aZIPiEAuKfZhvPJV/EwNresLcHosN7DxD/Q3cmhQxOb7KL2o6YFyMXGrYNM9EH1OKnzJLiY7EcWONtgDcT32XXKoo95FcYvo+AgQO6eyhEAIBO/6LaU7j42lclyNof62ZS71cMmQ9gVWxf6jDvq21MzPOFBvvbGzInx7CBU3HSXpI8XdH94RAMdsdahRyXe3IzRMHeyVNcWziddfr3tBKausgsqDl+X8fjgZSQdXxj4cI4sU31lLgCPeZXZSmL/wKK8DsJ6C8NcPso2r3Jfq2E5vEauSvk/gUd4FENCgw8lKnc1KPDbpGzqMCsw+tHewJE+SRBg7BWrS+oylDFczGQDZI2hHppCYVuIwYxczGac4g0GRUa6PoBOs1jmqrliOvDJAM/7xVYvd/EGoQi701n3a8ZG61iINZjDFm/7zEnt9kx/wJMhBnjmrNlALtA5q9+VVO5R8pEhYB1U9nhN2TWnRhzjCKX5Q0S7CHsuQaEhLtRHcb7pzcafDCcuSz59aj51WKrkG2yxotU7YR1jjwFGMlQfiLkQIAIdqSZWzJNzxUvHT+UhziYsf5g01kMY8nL1tlMkuSBjJl0XJaOB/gVPzeiCUrqscmW9aX5vb+8+pWkeUpQXKH6xXYPbIjZ79uGhP4TKHrsFpkTOG3tQkd/45fuaoAiJaCdyT7ik2QnLQIDNu9NtCcqtk1+g+HnMX1eBmkbdDqz4KWKwOVPBtgoJj9VrjdIBje+r0OvgJZQ/wXiTsF2/A5BaZLSejEkXt+PYC2a6usNhCD4F9EdSrr/dFFiSS4niFUtkr+7LeXGBZm7kTty9n+AG8VXbNSawC9mcVH8Klayp1pvuva0pwYoCntqRGtqvKMz1mBVao0J7SZ6tRV5Ond5otHEhzM/RQ7REUhiqF8z2MSiTo4QchJiQ0DpOgZlgwtScnGE4bvz1Yb+iPXunuLnkgC5SDK+qRPFXLOp2eHgR32q56RTcEGvtD7kzESCvNIhFIMwLgDKbaJKvbOqa1mZYsLIsyOuXzAEpxOIccPedsgUcScvuG9SJ48c0SI4AelVcMPbtyWFu+O0+ZK+dV9SVIrheBvpnmhnjpSyd0ovWxEsAdggh96c34njm77y14FOWuEDtnlDxELXxWfKcuxjZn97bX7W+gjZf4SuakTflLc3TFL6ck2wcC3TIjkpzIB/GbjhiZolnYfcZDRdlMpgQpNvqkrQBzg3o0ZmCLhSeQwumeBGx3GddoIxGn5Qqqz9Rw0vWuUPL0AemykJYZBZVNCYQnKVv0S2XjMwSy1dxYVJS1FO+t8HkhIagSUrkgVbMpd/DWiUILDfZ57y47JCjEXizUYBDZhk6y99Z+U4FXzajfMBoaMVGWWru5oAADNVF8Q85LpZUjmi9p+HszT6pgaAJyvkmWzkkmG4N2hlzBduJDsPm5gMR8u0cnbzhqy9EyWyhQNHor9eBZGhXHStoOKXWkupYaYUSUs9KcAyogxqWPnlGwH/tWhGA7JQxwYNve7WgRmdHxHv0eWHieu/A87zMYidMqjpg3umTSsGhPA6Orfc/J0AgYYaKxyKepdSvmC0dN2VfCZb3QBwAnWV9uk9QXpV5VkwZuFC6rzO4Q1nPFZ4SrHDcOE/dal1VVtX/u+oUPTRFpDEbNLN06y3kpJlymABqlpulK543zmdKUVYGFzVBybMshP9aRdmSHh8SRYuIi8Zb0C33/hd+RODkBJSDtwPui9yF9BQfKT43M2SkOUWN0k6p58Y55cLmjsY9aJC4BTVnWMV6OQkq7Cwm8AI3GFvKor66b+0PNGcyyB5nJh7S9xpXkw5g2w1EUuupZhO2hF883JaUB5w5HBZ4UubTzgEDrRdpfogzfQRQAt4u/jobiXgfuPLS6NuyothQ67sgKhSfP3A/zIeHPVgUe9Xt0SgAEWvSoG6BQ3gFvq2/3AoW+kyBGeyAXHUjdPQgim6jnUwddkGzJZC3pVPSsOwLGJares2jPIdJi5c0ZRhYq3PBj1CcIjVT04tEyzw0emFL2gtGWqNJ9TeEt8Xa6NHqpCh7hdfFnbX3I+hapT7jMqhyRS8e0lkkaYaOplmZ1NA1jJT4i+3mU3nV9bkZIJgWClNOfbPIlrvwZDpLbRAgJxVG/BnA4a62gTxQe8gySaKvvTlt3Fp5ELKM2fNeH9SaLTIEf9tilfAez35oWB9srL5RDxAg9J/9ohHe2qt5bvhNTgXNZ6bCaXtE8ppMrIXsvG2OrybEoCMyB/1JT0Swnjy5qNX0gh5XLIpp/VenqEqi8OWY0Kwr9k0ksEtRQ9x3egzhBTMbcJqB82sI8AoLtwbF5M2S9+rnSbLDJEnaKJy6jTzTVXEvJ5UYnb222tfdMADM0jEQSxHTL3PMXqsNytvyiLeMck5Oq4icb0hQztg05se8r+fopgSnCn3FE4pwDXwgDQiYT060g1gw3CJnsj8canLmblXBmBtLjSLZmc6qnCWmBI5vKGfo2ijX1B95q2Ef+PmUNMuvKhM8P9n7Vq+y8QzSKKvbHXOBmIzkGtKjCY3NWeIpk6VgoE8D1K9bIG5Bh/5fokPtRE9vBp0dY0FL1/dUK1oavheh0UN+Viflj2o99nc4PdXlq4078xouxZnUP2q4MqsijEsThbN79UmDDRX0Pwv+7chuhXwtwOAFSzRpiXJ7N+TWHsASJlvMavjmsbnuJ1+S+FKlnyI8ok0mNUEMN2aNGdjXhsxXAqH/YQBFXx805vNnEvGhVR7ZhFw6DwgZG+0yT0DkWPNVzylQ5AsBsWP+B62Yzzg9gJgpHx1FqK5xRWgA7VdblqQYOQYepRQTfpxhNMPxbk9+1HUcBNjYCyawcX+Ax2OeHkRtDDNjWyprLM8pECXlTaMzaGqtZXa3RcqRscmMXYmTwwYlWVVLJmpuHD59Jk1Pxz78K0+GUquEdgaDYVzVB0LLM+6dSgxmLLmpdTtEjcHFqAP41xIR+XHFteFHeGr0/5UZHOAdcOIYRhftQRIbjYU2KvsH8CXqt34uTQuczk24/TEo2qU0ZGmopxzFPn3xkJFakudvOb5GSdlMCSJg5o1yHCawipFNCgsmfVL64wJfpywt1NT9SfZTq0tSbT37CfJ1ZZTtjW+UmyqozE2gsJKWIgm9be2nuPePMnk/j80Mu6IomGYvn/L1bzLCZkYVkbXfO4xwKn/tWDieuT9ns3MgMS1rCUbNxcFVOJRnUm+zkQ0Ht5qDSLZz/tVUOIsDsDQvDdm9slFTWWm4LiZ5dx7gNEh5/R1YofGlYDraxSbB9u6eA24DmklbuChfQXw7iHveT7WIxjRaaTFeu7IWeJdKVf+PvsUaCKDndWLWRx2niGcWi9SrwYi52OZ5WSyDv2BhJnHvquQGQu6cJ34yVpyOdn8UWSKzNSIlY3ar84weqGi1I+rhvNehSZ1X4KZXE9TCWmlUZbhOnjWPZHczhtrsQ0i8EMveFSbS+7IRtL71E5GzZ/SH9mD9JnSEaOADwnNQiif1NSlVDBEwIPfSdu6uXqbVOH8IvAUbET49GjzqmGW1Skzqj+z1Q+8ELyBscOJ5V82QKw4ZR5r24swkV08fk1CpQV2QXm23v7hfpSYzkKEOk7XPEIw+qET+5U5Mb6ATn/CyFl4IrJTL9nHzLyL7IzQery+hgcsAHZ7NNLhlFyfoDYrJHsyxg3AuMbFXZe2BA27SChlZX/wR2X7hEkiQU9oV6yQUOdl1J3BYEwCmt+an5IVz44LVkF8ySy9TSuNny29LO1zZ1ZttM4VRYCwEn7iXLGXVjws8I41QFaUUavxzrmDB3hrNMa1niyEYxbY52+Ipn+boKEtT2Du7pW+801rqlnuB9AL5HknJgTWPogDMqBShzXLYo6f4F5BXBnXbK+TYSeWuCQdI/PhUu5mhzhN2o0SupvHAQxNYuNl+TcbHxlQj8k/Oz/1djzvFyZCj3Y5T1VcF4BKrmosnhDkN8gys8VdEOX/gkBe9uukAUqRwY6ebtgX+8Ik12qFDQ2fYGV89jK52fnlXEBFD4M8JRlHuNRdReUZcnN5YIlkF8stGPVMxnUxa7PglecvezlW+8onF3NaBin/Hu09BJFH0HlvEX11cFRAIHJq1Msps2DwNGyiJE4LwPYOUomNzrhhhTsF8/u/hRNcejo7f7NAAiMiw2K0ycMu/Md9cfg+B6u8UiFxQJQyTHWajry9tkPn3jFH8nq54INFpCbn0l2+W5BQHPiN2XqOJ8zPmxo42Wb3fe6vnT8Fju6jNgylLq0K8EKbiYOmj6jUewyi29YmGu8WgSUDp2CNHtFL2N06J7vg2ldQ9cFWxmfukOQME3SsAYx0Pgw//OaHUlZzIQ22016qld0Gm5JukLy/6E7m9pvg1caMpK3AkrQAiJ6ZoD+dHLTzBnvWFOodWnadvNFZQC+XZ4vBpvImz8w24NOXkOUEyLuRWYkVw//tt8Ap7mkVi05yNCblUocGanoMHzlUvYEPR3OK56+/A+jXjTq01j7bdrXqkag/PTeAoouau5bjZRXNfOC5LhO/JrsOE0IT4gTYItTlSbIXekO/oXuA506xY2kRie81YAfLtJl7ggxQA4sn9xBx87NAurpVqlYeMIABppZsbZgtiPzNU/P6rGpN1nhfHoWWuw1/iYRJRCqe6FuUjk6RmG8ng4m3QdbH2FvXhkdFbzy7qiGy5qL0gmevs9EcmurbXr7yARiGivBjHnMqnbsXcMu0dWFFt/uCwtRZmT1Z6V+dLTmXVN3rnUhi+paz13h4Di5BfO3hN0i94ieoI7Ku6j63xc+HFEhh+KdA0A1P4bZLT390f93UZh/EkjzR7/9ViUmQoe8UjoanUlzT13UdrC+XOdrwfe5M9j2wjISe9NroMXdcTSQUlNWrEkrQAmCI8U20DGe4LHLfzKm8t3Jki0SWU8myjTq1KXKVIOG9unXFK98r15Do4cv3RyQcmxx3v4FGhWEHhQXaECfYkv2Y7IH8Ij29yyd2ilzFPHjmTg2/zhlV1opgd9v+nsws5vJSvvrvipKM0P5J7DPQe+pCb3nrVHS7onJQ/+Fe/4YfOpqL/xlv5gJTxoWHHl17PfGUkRC9oqDkB01ukpa596FosIEzuG7pWtpcjm/NINpmNVFt2LyuZoMTGgmTgQCErHISbB3vJfK5O58xHoD2dnW8jkNUp/f7OoHEiclywdznLco0SdpsHJQvtJ0DHTsyHsn3jxcvErzlzoFoGZU2CkCAxRbnBCZRKP3G/FioPp1VIs80sWSuq/YvtvFZhlgFsv+0yJVmt2w+1z7EUieUxsJwL0gaz/jpp16cVZafGD9ahNrRy+mIzKm9X5fgbOu0mbTtIvqpGPLSefPHox2luLb12i5tJragp3HawdWhEn98vbkxMI8vFWYKkj9qhq2BlTKO0ZeXH5Jj9OS+eD1byvSG/jkEhGK5GBg9+DW2ID6fX7xL9KtlMXUY+XKlpCKRXVeREuTTozpr2cHSa6G4XFxOj9E5ZizJ8AEniphzIRuJFNzRt5ux9z0hIXV4B2l2SOrg5oLsDbC1npM6IR9XvIQRneunREeky0IEhc9uCnwzOw/U4GSe2Bs//Ts3Uoli+0Fw/qVHzVesc9ipRtwuEPrCEMUk4tpQrzD15pIcZ12a5w7igGBy0CFnfeMhAJSoLsL3LqUsifPmRQZjML56H8050bZWvEJkdUpjhn9yejErWv0/PzUE12l+UaXI2kjqPqKRWhGv9LNPmkFXCs3BpYKOx6A/rWX4x919NWCPw/qxxrwQgYDoqFJBS63lo1ButUnLwGMNQyYf7fgmfNkfcbuPdJvt4pk7vg95CFrHdB6CSSaITwCqvTE3jtQIpBwBC2YltUbQqWeySmR5VMqbaj6A4aOZxw1EmGRCR7GlJBqs2op2SpiaYESCCay07IB44cv1R8V9ECCvETXDlzrfPgRC2qXd79sWzB8RyvXdBGS51ZupSOlxN62N47c8XGqyF83sAAkf6P17CnYGHK6aueeXYhW9P/8zuE13vnrJ0d+u3qUQgzv1NXgPSDbGY6d1lwpIEbVmJxS7DaTo8lupywL7f8wwmMXpGXTT2FzV5MZLsKB550JNK/OvLZGbvZd2yGvBp9egoCY1jbq1TOsmXjOzVdXDLbXqe6qb9uMrzTGqRhlWpkdfEUxdhhkfWnEFoXYV5FV9PzXkOWr4NKjPWr5eH3IqkYOVl8VdC7dlwXE1pxAbrTq275D69j+7HSYUqV1sm+a7XTJy4BOCYrx3xx1WdFERo26oNZhs4y5okvzNdEoLnSFzAZuZrtqw7EPd+3eITmaQ4dRLaNWuChJp5s4qscExxVtFxJMk9do9fCnLjtNzyeSMjndPrjFs62t7gpjwsOdLxQd1kc1N1QFMJ57D4iY2DszrFIpOBLINo0MrzCJoT+HOuIK2ZrUeQwU9UsLNepjZ6kocElTP8xhOShwDzL/eONcUp6j4KdEpXQhpEdTKiRBiDZxounBP2zGgOoc01iV3lotZvnM5OH9/ziv7Lku5uZcm/iz5CT23guJVt7U2DW6Am/iw3KZfKIag8iV49LitYs6/AHrg1VsTylgjsrgXqajjkmV55O0rn4zcmqRSnVlahmO38jW7PO15IjAvnSbigRJHlLFUlL4MoEpnzqyHfMgl12RXS7D6HReQ1orYLAbqXeLtmNdgRuTNAriQZoFM1ahkTrF+T4jZC5Zx2i1oHmL/2ySykcnER5WtFk7sta7Q1viwiIfd/Co8it8U17MbVEniO2NwaKI4v7MS6Q+GqHQ9UqlEzWuOz1wzBGpbixTxTpTJy24CVbxsDLOnHFZjoow+Nc5d0cFGAyKcquoTZDRUAj+nJgLb51HZ05WQ2xciAuGpcRI7X9ed5y2hknP7lP9h/cxdKGRi+i3SX+agnjw/Z4LgIDQdB2iGjjYSdJcSHQsTxN0wlpcZlGdzD6DMsMKGc3URfycUC1OvPn4PZQc5hHg++tTKKZHscTzxinwum2Q8UBRNBVDnvpPP8mVk+mwb5UWfSFhW47TYC1CGRYlTOUZGCBM5EmwM3MzSOAGgaEnw+yf0a0Sw+M01eb96vUaOWhBx2tPPSsvswqQ0XscDwz6WOWGmCPkcg/8n6i2Zr+NoajhUbotK49aUVUKNZocyXcRMxy3ZoDv5J1qJYjw8I8AJK2NSg9bYijRto6evCKQIRS0S6Wb1h4HjXhtTpQ8gh8/oC4Fvb9+n+4UBJmnVVm3hEDymhiaKOWEf+CPjhXB9bq11tIRLxTU1wG9aj8bvThiYNv/wYB/Ouap4entKXSLCQ96bkGxknGOIMI2G80mcMPFltiepj1I854TjwmofpYpWSLjXo6sOs7aqenOVDZEJGZc3uRvI8S8V0bWiE2JULiRohJCFPeOjXevIlaU+4s/cIQxRKApkPqg6eTmOcshW1vgjILhWsV1dvek9/E/ijNyRaZoRENJo25WLQXnrSdDHeIrrGPnbK+LAhUJzMD4czMbssFtWhZvXMdbYG07LLaygqjqOV0e2+w6OMFeEbPnJ2WVjH1pGnymWKdFfPkcOMkAZBM8yA3dHnTLYCUZzk6N+LRXWWWhtvTwMt+6VDhBeIBh6hcJMySsPbRKZz1kzaIqIFBHmZQvDfHQ7L4xUYQisvHsjA8CCY2roXr1AEhqtVK6mmGo/aytCQaAn5xCP1v4KM7/uRX2Dg/63JPjoNpjE0XTl+RoCzLjOwDF3IklEZyaIvm8vxiFKcWgpqeAZZmbjn3g8f4bfkUg0vZy+1Gr3mb1G0bIsuYejHJeKmwy6sWNsIrqjQWHyyHkrmhy4mQGcbLOiNQCcH1bfyPUYOsev3dnVpWZxmuAl6HXuv9WV4bK44Vv+qd9iFTgHmT1GASd3mylFggBuDs/aw1Tk23Qgi+GuIHSYAId4xBqPK4ffFK2onLBjVBweI40V8SAcIeCyzWHmgwAngl+YNSqkYL5j3SIQt2vrykUmnlY/R6McjS2NNnurS6yQUx2jXulZSPgoMAmb4CwiJR6k08YCMxdT5MR7Ke9yztk0lAoNNaiWB5QTdlZrP4LbgdbTzXR8gq4gnSTczbMLxa15KvqBFcX2NqABW5jLzd967PLlENbIoakavyDfD7HOk/hTO0RDRaxQWbItBAy4ePPojj0GOx4Zh7/1l+2Xc88nOyYwj8GNQarT2MJG4ov3k589o9jBGToctC6VQtXOPkrSK/9mlMoDplyieWr913JDYBr86dUTRoM248jp/YElKx+tFLXhnNmmi64dNQmoCOfM/fEFfBteHQmHLrNGrm23wNWwoLg1BISxCE9EiaPCf5iyjPF3v8oe6s3guHB21d+jayfm26/g9JG++APQZ7VFtdheKaeNBWjmaqrM1FHQbSxZsp1BmxTmdofa2YbmXM31AT07vXayQ2s10+dEhAtFpCU72n+Osf2nvRwfKVU6lu3ZvBab5LocS8s337IprUx3SCyUpEg8jTz3/amvXX3Bk12plsB3VjdhTYXDhv3KpkXULwEf+lhBobgnvZfMfGvJqjB7aAqmfQZewwMOfCLuSakxOQgBvOWvI1TsWxxhElgIuiX6iHhi0kQPvAn7sAAYOuY+15qgSs1t7r4aSH7l/mROZl9762gYIrBwsYl34yGTA5L1C+FrF3CJmXsCjNJme4JpjoWkSkWusNnUk4cdN+6HLaT3h5K6hWWW8eCJdI4oh8JuLbGMuaGhgglcuzCW/RtNOxG0k9zma6jjCNC4OZyyG45TkY6KWkPGcGS4evJlaxx/JTcLtMbUXtsESIYD4y69UKIT0jZJ7FeJv6q21IwZwnSMS4NNNBPhrnK4bb5e4ieI4f9yHsYAIaq6AyvBQdYNe7RGEa4Rkuxsd56Yu10GE90DaWIzyNERg5I8Ep6NMKpz1Bws1h8ahGMjb2kezW8eoQY1Q8x83XbUIBEo0qSGqMkDRM0VP3gKAnaXLQOCIYN2u0kX96Tdsz1sDkotkCKP4EAHh0+X7/qeg4X8cfLplnBUocR2qifBi1uw77HPTDq4aotJOskhMPRIXsA140EBPsFIC4abA7kIWJdWTKgCzQL3w17/hPD3ATYeiFEUUza2aEewjHovdozl/2EB8yOHY83tXYxz66JotsrFXduhbhFsEg1UN9B5kOHyVJzXQWkUniOyIEBrlcut70WQRnbQ5Vgh1D41BE4UfBrlZnIR3dRsfhpodiF/eLIWz+ci+14lAtVRTb06unrezG2GosyyAZ7ZijUqMO6+SGTgNiz/A9Tsw/+ycqp9RJVTlZHq7xVHQuHwLwl0uD0NboajK+OKw/rjkN7Y4MPGJxHr7KE5yNUC8fA+9NAZxgEjt4Ta6PDmLbSSN5hnwrDMbiePxuFMbsT/LTRRR2gGhP8HAmckuzopOUj1vsodK7SooygtRWlo2Uwk5CE+4ldS9txydHA60hckZe10gnkAKIJJU1Mi/er3AGv04GA3hVUOhh4KQl10QU8+LbHP0MaU2eHRmwvk5Jh2Qj3ZxRGvit5TFxwGnPiaqLGOT9pGSpHFh3gVSSCxdDNxHTKYcvaefcF/OXQT8FZJ8CZepcTn8QhgCwWg/Me36TwVQS9fhsOtzF7SVwl0SZbZ8mhW0ZDmbCWcM5jYbH4RNNAz7buIc1/7MN971U64d+ApfFHE42bx+6NY/+s5DOknJWcM0np7YZpQn02lTEXaGl9HcftDQ+9pMJ0GtAfjDBTmOR9OhNX4R2pbETgr13LAgbGofHiPPbBgIEN6ftq80eB6rKwnZ19e70X8RIIUGiWSOfIl6lX1eybmbF5vB7R/JeVRGO8qzhMPLDYyi5eh+xDlHENQL69Xu2D3EFuuUaf704gQRShtwwYPeTAHSPGAEa11WIy8xCvdJalZPG1fKGUna0BJaci9Gke4uPd5uQ4yHc/t3CpDHks65xnKHQmZ+aN4BAV7qIoLi8O8jRD7dQGZ/P5Nagz7LicNq3sTJySvyssOzHvti7njZpmnLHfeXxbefy/I/XU0xT0cKAnpe9CjMsIALIBLbR1hW+o0b56b+kbExdmxf50B6LGI9uje2tWIzUpEODjhwCXkOp3WqAcGkM9u7i0osVaLK+TtcA2ZeFktX38I9/r0at/ZqeswKkeUx7azazsjj8vHBlS2JHsyN5RtlO211Vdy+JOGh7EmF3oq6z15+uVxrz1DF0epv6DyHaOegIfVncJkiTOFSczAorLbahy7ryJGy8hKct55JOlOp1pezD0w0jTknJcqby6TfoSWqEYhWOX3nFa11m/x8U639B0leYHmrUl6U4M8MtktGx+V7vtDleL4fqi8X9/BPqcD+i+x8/08PUHuXxf6W8S8ciikHa0/u8yNxCPYVhsmM3B5B4+DYwCxsQONn15w6g8Xs7ZCfPuru4q72jf63UlFvUsFqzJP8bOKqYcR9zdTmfG577gQwhxT220a2UkSlcgXtbbDW4Y0rVrrSoDMOwNYG4rigzg95JgBsVEEzsrLfDaV0NvurkQy3hD8V1t3XPNA9+eLTynC8Ac4LLMok3XIOeCUB4m/kWkTyO6mPyV0rgC5w3f/t5WPusVAu2I1JFkBeVIRv6rw/xjtyKWFgybg73qc96jtApGxbGoPMM3EP76d5x6h0IIMtMSpaLyRwBKBUPGOiPLyv0mrI9Qgj+hbdkrTMgQsxKXuEg+9l7/B+y2BXVATweFOhroDADxp2LAriqwRgUKmtJgr+20Rwx3jjuFHgQSgguq6moF4hmOefi3wBcy5ZmP69NoLyhE/ceLO7ZI8L42seePWJJ0Xq3GBAkimKR8pa74uARogyNYyMUiCrnZ/mGw1z428fif+FJgPag6t/oTeuXen/hmHJDZRDcO65nz5xzbRsm2cHdDgA8ZfTMOffIqKG1gv7IeFoxaPmCqEpPu+GS5lMfZwZPzPn9CMbvWGxmrM1NN5zNHG73LsvqWg3QgYldgVEaELArcha9iF+v/ldi6+wQP0s4wTqQ7OgWsrCiVhTrfYfr8ejxOyuP+c0b8kSyxIUOXcQdpDKvIsLowcvzIsO3+/PYbSekWFIpKNc5bPmAIao1/77l/5hH8o0nci7OzY/xQB19LwuNzAv4vsYpRgzhevlTW0GVeRWMhAReDRfjT+5LpdA/ss6tbvLR84qO/h4tGubLJu5MOaa20N4n8MTp8Ta07Esl6V3lqmqm56RDo668jO5FhcgAb2EhjDNsys5rE4RgmWyPt5C0gzsWoxw4ywoh6bzJEghBOAfkTYQIjksGucFSRSf4JuMvyv5gQkhwFfe45FmXoV6sA5wkHt79JDS0qCjw7THmAP48A4RBgtrwQfe2wVbE9NJzt/rQAN1tVi7VBSI4GLhAMiPthH5xuTsBdbLe3LbBhl04s6dXgsXfQmkQtoeqCXI1VzC253DjqWZRZtpMQt3JiDHwK9DQSVPMzNDzxvlX4zflGe4YX5tCBO2YIVTbG1iW3sJ7AzsTGd4rkcuowyFoXIswKzv/4xLLWKnncrrehn4A1tLP1cz77EDwR4GukA25mt1OwDrO50TkGzHSurPnRi3Oj6Lynq+fd1vuJBp6j1edmWV+hVtPDyZ7t0vWoCYbSZQPj4EILWjU0ZkTRRQ2lDWACI7N/hBXbwJeeKOCNYk4HCQO9OLwei8ZApSGteaGw9t+iTzaoYKuzn6KE48rgknEbC/1Xi1NcgVvD6UIlqI5cmbEK30JevTj4q0b1aOU5iNmk9VEGbXpqCkkZewRZxAcbnBwKLIkucMcjl8XX436sbt019m8fpof2FQ2UPqHC4EvahHGcrnyHxxShOpKT3SI4Ll/LCmH2u9wAOtJpDvp2TxIaePwf8p1Bp7shigAIPstfkwueodGK1Fnbdxkb2jvh3kRhjooUgfguAuSUUcOtol5ckwKnQhnYcy8rBseD8VpAEHQLLQseNHDrUDN/NsqekWwQxIOQI6zRQFjB0L3ITLmn0AJ/o+IQ3P9Tmm7xbl40/2akFGEIY7IB6qFSkrAfCR/+hrQnKOu/iESPGOaja68GdJr9xFsYQfddMZGJqjuzDYkdVK/zX8NAI9BKylbXcJ8UV6+asbog24PoOWm38THLagVThR67tKg34dpcHjBAnCzZiHY+QLMM37N6FSksEg6vV2c8yNuGSHaaxqKxEfUJoLmSfhaDWgf4uWRhSIVQwAA==) center/cover;padding:34px 24px;position:relative}
+.screen::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.6))}
+.screen .mock{position:relative;box-shadow:0 20px 50px rgba(15,23,42,.2)}
+/* requirements strip */
+.req{background:var(--card);border-bottom:1px solid var(--line);padding:18px max(5vw,16px)}
+.req .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.req div div{display:flex;flex-direction:column}
+.req b{font-size:16px}.req small{color:var(--ink2);font-size:13.5px}
+/* step screens */
+.step.has{grid-template-columns:56px minmax(0,1fr) 250px}
+.shot{align-self:center;background:linear-gradient(#eef3fc,#e3eaf7);border:1px solid var(--line);border-radius:14px;padding:16px;color:#0f172a;font-size:12.5px;text-align:center}
+.shot .t{font-weight:600;font-size:14px;margin-bottom:8px}
+.shot .f{background:#fff;border:1px solid #d9e0ea;border-radius:8px;height:28px;margin-bottom:6px;display:grid;place-items:center;color:#94a3b8}
+.shot .c{direction:ltr;font:600 13px Consolas,monospace;letter-spacing:.05em;color:#14245a;background:#fff;border:1px dashed #b9c9ea;border-radius:8px;padding:7px;margin-bottom:6px;word-break:break-all}
+.shot .b{background:#14245a;color:#fff;border-radius:999px;padding:6px;font-weight:600}
+.shot .av{width:40px;height:40px;border-radius:50%;background:#fff;border:2px dashed #b9c9ea;margin:0 auto 6px;display:grid;place-items:center;color:#3567d6}
+.shot .pr{height:8px;border-radius:8px;background:#fff;overflow:hidden;margin:10px 0 6px}.shot .pr i{display:block;height:100%;width:70%;background:#14245a}
+.shot .ck{display:flex;gap:6px;align-items:center;justify-content:center;margin-bottom:6px}.shot .ck i{width:13px;height:13px;border:1.5px solid #14245a;border-radius:3px;background:#14245a}
+@media(max-width:1000px){.step.has{grid-template-columns:56px minmax(0,1fr)}.shot{grid-column:2;max-width:300px;justify-self:start}}
+@media(max-width:860px){.req .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.step.has{grid-template-columns:minmax(0,1fr)}.shot{grid-column:1}.top nav{display:none}}
+
+.dl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:#fff;color:#14245a;font-weight:600;font-size:17px;text-decoration:none;margin-top:26px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dl svg{width:20px;height:20px}
+.dl:hover{background:#eef3fc}.dl:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.dl.dk{background:var(--navy);color:#fff;margin-top:14px;box-shadow:none;border:1px solid rgba(255,255,255,.15)}
+.dl.dk:hover{background:#1d3274}
+
+.ss{margin-top:14px;border:2px solid #1f6b7a;border-radius:16px;overflow:hidden}
+.ss-head{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:center;padding:18px;background:light-dark(#eef7f9,#0f2a33)}
+.ss-mock{background:#1f6b7a;color:#fff;border-radius:10px;padding:14px;font-size:12px;line-height:1.4;display:flex;flex-direction:column;gap:6px}
+.ss-mock b{font-size:15px;font-weight:500}
+.ss-mock u{color:#fff;font-weight:600;outline:2px dashed #ffd166;outline-offset:2px;align-self:flex-start;padding:0 2px}
+.ss-mock i{font-style:normal;align-self:flex-end;background:#fff;color:#000;font-weight:600;padding:4px 12px;margin-top:6px}
+.ss h4{font-size:18px;margin:0 0 6px;color:var(--ink)}
+.ss-head p{margin:0;font-size:15px;color:var(--ink2)}
+.ss-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
+.way{background:var(--card);padding:16px 18px}
+.way .tag{display:inline-block;background:var(--navy);color:#fff;font-size:13.5px;font-weight:600;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.way ol{margin:0;padding-inline-start:20px}.way li{font-size:15px;margin-bottom:6px}
+.hint{margin:10px 0 0;font-size:14px;background:var(--soft);border-radius:10px;padding:10px 12px;color:var(--ink2)}
+@media(max-width:700px){.ss-head,.ss-ways{grid-template-columns:minmax(0,1fr)}.ss-mock{max-width:260px}}
+@media(max-width:860px){.hero .in,.sec .grid,.kgrid{grid-template-columns:minmax(0,1fr)}.mock{max-width:360px}}
+@media(max-width:480px){.step{grid-template-columns:minmax(0,1fr)}.num{width:46px;height:46px;font-size:20px}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <div class="logo"><img src="data:image/png;base64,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" alt="">שידוכים <span class="ver">גרסה 2.0</span></div>
+  <nav aria-label="ניווט בדף"><a href="#security">אבטחה</a><a href="#steps">התקנה</a><a href="#keep">מה לשמור</a><a href="#faq">שאלות</a></nav>
+</div></div>
+
+<header class="band hero">
+  <div class="in">
+    <div>
+      <h1>התקנת תוכנת השידוכים</h1>
+      <p class="lead">חמישה שלבים פשוטים, בערך 10 דקות, ובלי שום ידע טכני. מה שצריך: מחשב עם Windows 10 או 11, וחיבור לאינטרנט רק בשביל ההורדה.</p>
+      <div class="pills">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>הצפנה ברמה הגבוהה ביותר</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>המידע נשאר רק במחשב שלך</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5 10 17 19 7"/></svg>עובדת בכל סינון</span>
+      </div>
+      <a class="dl" href="https://drive.google.com/file/d/19-_xeoc7pycFPv2MiGJgWdzrrGaik-y8/view?usp=drive_link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>הורדת התוכנה</a>
+    </div>
+    <div class="win" aria-label="כך נראה מסך ההפעלה בתוכנה">
+      <div class="bar"><img src="data:image/png;base64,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" alt="">שידוכים<div class="ctl"><span>—</span><span>☐</span><span>✕</span></div></div>
+      <div class="screen">
+    <div class="mock">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <b>הפעלת התוכנה</b>
+      <small>התוכנה מוגנת, ונפתחת רק במחשב שהופעל עבורו.</small>
+      <div class="row"><span class="n">1</span>שלחי את קוד המחשב הזה כדי לקבל קוד הפעלה:</div>
+      <div class="code">9K2G-C2TK-RLV4-YX3E</div>
+      <div class="row"><span class="n">2</span>הדביקי כאן את קוד ההפעלה שתקבלי:</div>
+      <div class="box"></div>
+      <div class="btn">הפעלה</div>
+    </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="req"><div class="in">
+  <div><div><b>Windows 10 או 11</b><small>מחשב 64 ביט</small></div></div>
+  <div><div><b>כ-125MB</b><small>גודל קובץ ההתקנה</small></div></div>
+  <div><div><b>אינטרנט רק להורדה</b><small>אחר כך התוכנה עובדת בלי חיבור</small></div></div>
+  <div><div><b>בלי הרשאות מנהל</b><small>התקנה בלחיצה כפולה</small></div></div>
+</div></div>
+
+<section class="band sec" id="security">
+  <div class="in">
+    <h2>מאובטחת ברמה הגבוהה ביותר שיש</h2>
+    <p class="lead">המידע על הבחורים והבחורות רגיש וחסוי, ולכן התוכנה בנויה כך שהוא לא יוצא מהמחשב שלך, אף פעם.</p>
+    <div class="grid">
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>הצפנת AES-256</h3><p>כל המידע נשמר מוצפן בתקן ההצפנה החזק ביותר הקיים היום, אותו תקן שבו משתמשים בנקים. בלי הסיסמה שלך זה רק רצף תווים חסר משמעות.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>בלי אינטרנט ובלי שרת</h3><p>התוכנה לא מתחברת לאינטרנט בכלל. שום דבר לא נשלח לשום מקום, ואף אחד לא יכול לראות את המידע שלך, גם לא אני.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><h3>נעולה למחשב שלך</h3><p>התוכנה והמידע נפתחים רק במחשב שהופעל. גם אם מישהו יעתיק את הקבצים למחשב אחר, שם הם לא ייפתחו.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>ננעלת לבד</h3><p>אחרי 15 דקות בלי שימוש, וכשנועלים את המחשב, התוכנה ננעלת ומבקשת שוב סיסמה. אחרי 5 ניסיונות שגויים היא נחסמת לזמן מה.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><h3>גיבויים אוטומטיים</h3><p>כל שמירה נכתבת לשלושה מקומות, ונשמרים גיבויים של 30 יום ו-12 חודשים. אם קובץ נפגם, התוכנה משחזרת אותו לבד.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band steps" id="steps">
+  <div class="in">
+    <h2>ההתקנה, שלב אחר שלב</h2>
+    <p class="lead">לא צריך להתקין שום דבר נוסף. רק לעקוב אחרי השלבים.</p>
+
+    <div class="step has"><div class="num">1</div><div>
+      <h3>הורדה והתקנה</h3>
+      <ol>
+        <li>לוחצים על הכפתור <b>הורדת התוכנה</b> ומורידים את הקובץ <b>Shiduchim-Setup.exe</b>.</li>
+        <li>לחיצה כפולה על הקובץ. ההתקנה רצה לבד, ובסופה נוצר בשולחן העבודה קיצור דרך בשם <b>שידוכים</b>.</li>
+      </ol>
+      <a class="dl dk" href="https://drive.google.com/file/d/19-_xeoc7pycFPv2MiGJgWdzrrGaik-y8/view?usp=drive_link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>הורדת התוכנה</a>
+      <div class="tip"><b>אם Google Drive כותב שאין אפשרות לסרוק את הקובץ לאיתור וירוסים:</b> זה רגיל לקבצים גדולים. לוחצים <kbd>הורדה בכל זאת</kbd>.<br>
+      <b>אם הדפדפן שואל אם לשמור את הקובץ:</b> בוחרים <kbd>שמור</kbd> או <kbd>שמור בכל זאת</kbd>.</div>
+      <div class="ss" id="blue-screen">
+        <div class="ss-head">
+          <div class="ss-mock" aria-hidden="true"><b>Windows הגן על המחשב שלך</b><span>Microsoft Defender SmartScreen מנע הפעלה של אפליקציה לא מזוהה…</span><u>מידע נוסף</u><i>אל תפעיל</i></div>
+          <div><h4>הופיע מסך כחול "Windows הגן על המחשב שלך"?</h4>
+          <p>זה רגיל ולא אומר שיש בעיה בתוכנה. Windows מציג את המסך הזה לכל תוכנה חדשה שאין לה חתימה דיגיטלית בתשלום. <b>לא לוחצים "אל תפעיל"</b>, ובוחרים אחת משתי הדרכים:</p></div>
+        </div>
+        <div class="ss-ways">
+          <div class="way"><span class="tag">דרך א' · מהירה</span>
+            <ol><li>במסך הכחול לוחצים על הקישור <kbd>מידע נוסף</kbd>, שמופיע בסוף שורת הטקסט.</li>
+            <li>מופיע כפתור חדש: <kbd>הפעל בכל זאת</kbd>. לוחצים עליו, וההתקנה מתחילה.</li></ol>
+            <p class="hint"><b>לא רואים את "מידע נוסף"?</b> לפעמים החלון נחתך והקישור מוסתר. לוחצים על מקש <kbd>Tab</kbd> פעם או פעמיים, עד שמופיעה מסגרת סביב "מידע נוסף", ואז <kbd>Enter</kbd>.</p></div>
+          <div class="way"><span class="tag">דרך ב' · תמיד עובדת</span>
+            <ol><li>סוגרים את המסך הכחול ב-<kbd>X</kbd> שבפינה.</li>
+            <li>נכנסים לתיקיית <b>הורדות</b> ולוחצים <b>קליק ימני</b> על הקובץ <b>Shiduchim-Setup.exe</b> ← <kbd>מאפיינים</kbd>.</li>
+            <li>בתחתית החלון מסמנים ✓ ב-<kbd>בטל חסימה</kbd> ← <kbd>אישור</kbd>.</li>
+            <li>לחיצה כפולה על הקובץ. ההתקנה מתחילה בלי האזהרה.</li></ol></div>
+        </div>
+      </div>
+    </div><div class="shot" aria-hidden="true"><div class="t">מתקינה את שידוכים…</div><div class="pr"><i></i></div>Shiduchim-Setup.exe</div></div>
+
+    <div class="step has"><div class="num">2</div><div>
+      <h3>שליחת קוד המחשב</h3>
+      <p>בפתיחה הראשונה מופיע מסך "הפעלת התוכנה" עם <b>קוד מחשב</b> (16 תווים, למשל 9K2G-C2TK-RLV4-YX3E). לוחצים <kbd>העתקה</kbd> ושולחים אליי את הקוד. זה לא סוד ולא סיסמה, רק הזיהוי של המחשב שלך.</p>
+    </div><div class="shot" aria-hidden="true"><div class="t">קוד המחשב שלך</div><div class="c">9K2G-C2TK-RLV4-YX3E</div><div class="b">העתקה</div></div></div>
+
+    <div class="step has"><div class="num">3</div><div>
+      <h3>הכנסת קוד ההפעלה</h3>
+      <p>תקבלי בחזרה <b>קוד הפעלה</b> ארוך. מעתיקים את כולו, מדביקים בתיבה ולוחצים <kbd>הפעלה</kbd>. הקוד מתאים רק למחשב שלך וצריך אותו פעם אחת בלבד.</p>
+    </div><div class="shot" aria-hidden="true"><div class="t">קוד ההפעלה</div><div class="c">HVQRS-UCW2H-5NPPU-YABH6-JNN54…</div><div class="b">הפעלה</div></div></div>
+
+    <div class="step has"><div class="num">4</div><div>
+      <h3>שם, תמונה וסיסמה</h3>
+      <ul>
+        <li>כותבים את השם שלך ומוסיפים תמונת פרופיל אם רוצים (לא חובה). הם יופיעו במסך הכניסה.</li>
+        <li>בוחרים <b>סיסמה של לפחות 8 תווים</b>. כדאי לבחור משהו שקל לך לזכור וקשה לאחרים לנחש, ולא את הסיסמה של המייל.</li>
+      </ul>
+    </div><div class="shot" aria-hidden="true"><div class="av">+</div><div class="f">השם שלך</div><div class="f">••••••••</div><div class="b">המשך</div></div></div>
+
+    <div class="step has"><div class="num">5</div><div>
+      <h3>שמירת מפתח השחזור</h3>
+      <p>התוכנה תציג <b>מפתח שחזור</b> של 24 תווים. לוחצים <kbd>הדפסה</kbd> או מעתיקים אותו בכתב יד לדף, ושומרים במקום בטוח. רק אחרי שמסמנים "שמרתי את מפתח השחזור" אפשר להמשיך. זהו, התוכנה מוכנה לעבודה.</p>
+    </div><div class="shot" aria-hidden="true"><div class="t">מפתח השחזור שלך</div><div class="c">U3UM-KPZK-RP22-SWJ8-38VP-UK3H</div><div class="ck"><i></i>שמרתי את המפתח</div></div></div>
+  </div>
+</section>
+
+<section class="band keep" id="keep">
+  <div class="in">
+    <h2>שלושה דברים שחובה לשמור</h2>
+    <p class="lead">כדי שהמידע יישאר סודי, אין לו "דלת אחורית": אף אחד לא יכול לפתוח אותו בשבילך. לכן השמירה עלייך.</p>
+    <div class="kgrid">
+      <div class="k"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>הסיסמה</div>
+        <ul><li>לא לשתף עם אף אחד.</li><li>לא לכתוב על פתק ליד המחשב.</li><li>שכחת? יש את מפתח השחזור.</li></ul></div>
+      <div class="k"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M15 8l2 2"/></svg>מפתח השחזור</div>
+        <ul><li>מודפס או כתוב על דף, במקום בטוח מחוץ למחשב.</li><li>לא לשמור בקובץ במחשב ולא לשלוח בהודעה.</li><li>אין לו עותק בשום מקום אחר.</li></ul></div>
+      <div class="k"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>גיבוי שבועי</div>
+        <ul><li>פעם בשבוע: <b>אבטחה וגיבוי</b> ← <b>גיבוי עכשיו</b> לדיסק און קי.</li><li>התוכנה תזכיר לך.</li><li>זה מה שמציל את המידע אם המחשב מתקלקל או נגנב.</li></ul></div>
+    </div>
+    <div class="alarm"><b>חשוב לדעת</b>אם שוכחים גם את הסיסמה וגם את מפתח השחזור, המידע אבוד לתמיד. אף אחד לא יכול לשחזר אותו, גם לא אני. זה המחיר של אבטחה מלאה.</div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="in">
+    <h2>שאלות נפוצות</h2>
+    <details><summary>צריך להתקין משהו נוסף?</summary><p>לא. קובץ ההתקנה כולל את כל מה שצריך. זה עובד בכל מחשב עם Windows 10 או 11.</p></details>
+    <details><summary>התוכנה תעבוד עם הסינון שלי (נטפרי, אתרוג וכו')?</summary><p>כן. אחרי ההתקנה התוכנה לא משתמשת באינטרנט בכלל, ולכן הסינון לא משפיע עליה. אם הסינון חוסם את <b>ההורדה</b> של קובץ ההתקנה, בקשי מהסינון לאשר אותו, או קבלי את הקובץ בדיסק און קי.</p></details>
+    <details><summary>בהתקנה הופיע מסך כחול "Windows הגן על המחשב שלך". מה עושים?</summary><p>זה רגיל לתוכנה חדשה ולא אומר שיש בעיה. לוחצים <b>מידע נוסף</b> ואז <b>הפעל בכל זאת</b>. אם לא רואים את "מידע נוסף", סוגרים את המסך, עושים קליק ימני על הקובץ בתיקיית ההורדות ← <b>מאפיינים</b> ← מסמנים <b>בטל חסימה</b> ← <b>אישור</b>, ומפעילים שוב. <a href="#blue-screen">להסבר המלא בשלב 1</a></p></details>
+    <details><summary>שכחתי את הסיסמה. מה עושים?</summary><p>במסך הכניסה לוחצים <b>שכחתי סיסמה</b>, מכניסים את מפתח השחזור ובוחרים סיסמה חדשה. כל המידע נשאר כמו שהוא.</p></details>
+    <details><summary>אפשר להיכנס בלי להקליד סיסמה כל פעם?</summary><p>כן. במסך הכניסה מקלידים את הסיסמה פעם אחרונה ולוחצים <b>לזכור אותי במחשב הזה</b> (או בתוך התוכנה: <b>אבטחה וגיבוי</b> ← <b>כניסה בלי סיסמה</b>). מהפעם הבאה נכנסים בלחיצה על <b>כניסה</b>. המידע נשאר מוצפן ולא ייפתח במחשב אחר, אבל כל מי שיושב מול המחשב שלך יוכל להיכנס, לכן זה מתאים רק אם אף אחד אחר לא משתמש בו. אפשר לבטל בכל רגע ב<b>אבטחה וגיבוי</b>.</p></details>
+    <details><summary>איבדתי את מפתח השחזור, אבל אני זוכרת את הסיסמה.</summary><p>נכנסים לתוכנה ← <b>אבטחה וגיבוי</b> ← <b>מפתח חדש</b>. נוצר מפתח חדש, והישן מפסיק לעבוד. אחרי זה עושים גיבוי חיצוני חדש.</p></details>
+    <details><summary>אפשר להתקין גם במחשב נוסף, או להעביר לחברה?</summary><p>לא. כל רישיון מופעל על מחשב אחד בלבד, וקוד ההפעלה לא יעבוד במחשב אחר. אם צריך מחשב נוסף, פני אליי.</p></details>
+    <details><summary>קניתי מחשב חדש, או שהתקינו לי את Windows מחדש.</summary><p>מתקינים את התוכנה מחדש ושולחים אליי את קוד המחשב החדש. אחרי ההפעלה, במסך הסיסמה לוחצים <b>עברת למחשב חדש? שחזור מגיבוי</b>, בוחרים את קובץ הגיבוי מהדיסק און קי ומכניסים את מפתח השחזור.</p></details>
+    <details><summary>מה קורה אם מישהו מוצא את הדיסק און קי עם הגיבוי?</summary><p>הוא לא יכול לפתוח אותו. קובץ הגיבוי מוצפן, ונפתח רק עם מפתח השחזור שלך.</p></details>
+    <details><summary>המידע שלי נשלח לאנשהו?</summary><p>לא. אין לתוכנה שום חיבור לאינטרנט, והמידע נשמר רק במחשב שלך, מוצפן. כל משתמשת מתחילה עם תוכנה ריקה, ואין שום קשר בין המידע שלך למידע של אחרות.</p></details>
+    <details><summary>זה עובד במק (Mac) או בטלפון?</summary><p>כרגע רק במחשב עם Windows 10 או 11.</p></details>
+    <details><summary>יש לי שאלה שלא מופיעה כאן.</summary><p>אפשר לכתוב לי למייל <a href="mailto:secure.software.il@gmail.com" dir="ltr">secure.software.il@gmail.com</a> ואשמח לעזור.</p></details>
+  </div>
+</section>
+
+<section class="band keep" id="uninstall">
+  <div class="in">
+    <h2>הסרת התוכנה</h2>
+    <p class="lead">יש שתי אפשרויות: להסיר רק את התוכנה ולהשאיר את המידע, או למחוק הכל.</p>
+    <div class="kgrid two">
+      <div class="k"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>הסרה ששומרת את המידע</div>
+        <ul><li>הגדרות Windows ← <b>אפליקציות</b> ← <b>אפליקציות מותקנות</b>.</li><li>מחפשים <b>שידוכים</b> ← שלוש נקודות ← <b>הסרת התקנה</b>.</li><li>המידע נשאר במחשב, מוצפן. אם מתקינים שוב, הכל חוזר עם אותה סיסמה.</li></ul></div>
+      <div class="k"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>הסרה מלאה, כולל כל המידע</div>
+        <ul><li>אם רוצים אפשרות לחזור: קודם <b>אבטחה וגיבוי</b> ← <b>גיבוי עכשיו</b> לדיסק און קי.</li><li>מסירים את התוכנה כמו באפשרות הראשונה.</li><li>לוחצים <b>Windows+R</b>, כותבים <b dir="ltr">%APPDATA%</b> ולוחצים Enter.</li><li>מוחקים את התיקייה <b dir="ltr">Shiduchim</b>.</li></ul></div>
+    </div>
+    <div class="alarm"><b>אזהרה</b>הסרה מלאה מוחקת את כל המידע לצמיתות. אי אפשר לשחזר אותו בשום דרך, גם לא אני. רק מי ששמרה קודם גיבוי חיצוני, ויש לה את מפתח השחזור, תוכל להחזיר אותו.</div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">יש שאלה או שמשהו לא עובד? פני אליי ואשמח לעזור.
+    <div class="contact"><b>שרה</b><a href="mailto:secure.software.il@gmail.com" dir="ltr">secure.software.il@gmail.com</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

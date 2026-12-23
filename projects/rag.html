@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the Document | Sara Getzel</title>
+<meta name="description" content="Ask a question about a PDF and get an answer that shows exactly where it came from.">
+<meta property="og:title" content="Ask the Document | Sara Getzel">
+<meta property="og:description" content="Ask a question about a PDF and get an answer that shows exactly where it came from.">
+<meta property="og:image" content="https://sarigetsel.github.io/portfolio/assets/shots/rag-1.jpg">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="../index.html">Sara Getzel</a>
+  <nav aria-label="Main">
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main class="case" id="main">
+<div class="lead"><div class="wrap">
+  <a class="back" href="../index.html#rag">Back to all projects</a>
+  <h1>Ask the Document</h1>
+  <p class="intro">Ask a question about a PDF and get an answer that shows exactly where it came from.</p>
+  <p class="actions"><a href="https://github.com/sarigetsel/Rag-retrieval-system" target="_blank" rel="noopener">Code on GitHub</a></p>
+</div></div>
+
+<div class="wrap">
+<div class="stage"><video class="film" data-auto data-sound controls muted playsinline preload="none" poster="../assets/shots/rag-1.jpg" width="1600" height="900" aria-label="Ask the Document video"><source src="../assets/video/rag.mp4" type="video/mp4"></video></div>
+
+<div class="about">
+  <section>
+    <h2>Overview</h2>
+    <p>Language models can give confident answers that are wrong. In this app every point in an answer links to a quote in the document, and the quote is highlighted on the original page.</p>
+    <p>It is built for Hebrew documents and answers in the language of the question.</p>
+  </section>
+  <dl class="facts">
+    <dt>Type</dt><dd>AI project, retrieval-augmented generation (RAG)</dd>
+    <dt>Year</dt><dd>2026</dd>
+    <dt>Stack</dt><dd>Python, FastAPI, Pinecone, Gemini, JavaScript</dd>
+  </dl>
+</div>
+
+<section>
+  <h2>How it works</h2>
+  <ol class="flow"><li>PDF</li><li>Chunks</li><li>Embeddings</li><li>Pinecone search</li><li>Gemini</li><li>Answer with sources</li></ol>
+</section>
+
+<section>
+  <h2>What I built</h2>
+  <div class="built">
+    <div><h3>Reading PDFs</h3><p>Extracts text page by page and repairs the reversed words that Hebrew PDFs often produce.</p></div>
+    <div><h3>Chunks and embeddings</h3><p>Splits the text into chunks of about 500 characters and stores each one as a vector in Pinecone.</p></div>
+    <div><h3>Semantic search</h3><p>Finds the five chunks closest in meaning to the question.</p></div>
+    <div><h3>Checked quotes</h3><p>The model must quote its source, and the server confirms that the quote really appears there.</p></div>
+    <div><h3>Measuring quality</h3><p>In a 12-question test, the right page came first for 11 questions and in the top three for all 12.</p></div>
+    <div><h3>Honest answers</h3><p>When the document has no answer, the app says so.</p></div>
+  </div>
+</section>
+
+<p class="note end">The quality test is small and covers one short document. It guided the choice of chunk size.</p>
+
+<a class="next" href="luna-park.html"><span>Next project</span><b>Luna Park</b></a>
+</div>
+</main>
+
+<dialog id="viewer" aria-labelledby="viewer-t">
+  <div class="bar"><p id="viewer-t"></p><button type="button" id="viewer-x">Close</button></div>
+  <div id="viewer-b"></div>
+</dialog>
+<script src="../script.js"></script>
+</body>
+</html>

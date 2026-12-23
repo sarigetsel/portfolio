@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luna Park | Sara Getzel</title>
+<meta name="description" content="Ticketing and management for an amusement park.">
+<meta property="og:title" content="Luna Park | Sara Getzel">
+<meta property="og:description" content="Ticketing and management for an amusement park.">
+<meta property="og:image" content="https://sarigetsel.github.io/portfolio/assets/shots/luna-park-1.jpg">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="../index.html">Sara Getzel</a>
+  <nav aria-label="Main">
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main class="case" id="main">
+<div class="lead"><div class="wrap">
+  <a class="back" href="../index.html#luna-park">Back to all projects</a>
+  <h1>Luna Park</h1>
+  <p class="intro">Ticketing and management for an amusement park.</p>
+  <p class="actions"><a href="https://github.com/sarigetsel/Luna-park" target="_blank" rel="noopener">Code on GitHub</a></p>
+</div></div>
+
+<div class="wrap">
+<div class="stage"><video class="film" data-auto data-sound controls muted playsinline preload="none" poster="../assets/shots/luna-park-1.jpg" width="1600" height="1000" aria-label="Luna Park video"><source src="../assets/video/luna-park.mp4" type="video/mp4"></video></div>
+
+<div class="about">
+  <section>
+    <h2>Overview</h2>
+    <p>Visitors browse 16 rides, add them to a cart or book an entry ticket, use a coupon, and pay in a demo checkout. They receive a ticket with a barcode, which can be printed or sent by email.</p>
+    <p>We divided the work between us. My partner was responsible for accounts, orders and booking, and I was responsible for rides, coupons and administration. The list below describes my part.</p>
+  </section>
+  <dl class="facts">
+    <dt>Type</dt><dd>Full-stack team project</dd>
+    <dt>Year</dt><dd>2026</dd>
+    <dt>Team</dt><dd>Two developers</dd>
+    <dt>Stack</dt><dd>Angular 21, Angular Material, Node.js, Express, TypeScript, MongoDB, JWT</dd>
+  </dl>
+</div>
+
+<section>
+  <h2>How it works</h2>
+  <ol class="flow"><li>Angular client</li><li>REST API</li><li>Business rules</li><li>MongoDB</li></ol>
+</section>
+
+<section>
+  <h2>My part</h2>
+  <div class="built">
+    <div><h3>Rides and coupons API</h3><p>REST endpoints in Express with MongoDB, including image uploads.</p></div>
+    <div><h3>Ride catalog</h3><p>Image cards with price and status, on every screen size.</p></div>
+    <div><h3>Admin dashboard</h3><p>Adding, editing and deleting rides and coupons, for administrators only.</p></div>
+    <div><h3>Chat agent</h3><p>Understands a request, finds matching rides and adds them to the cart.</p></div>
+    <div><h3>Tickets</h3><p>Printing the barcode ticket and sending it by email.</p></div>
+    <div><h3>TypeScript and tests</h3><p>Moved the server to TypeScript and added unit tests.</p></div>
+  </div>
+</section>
+
+<p class="note end">Payment is a demo, and no real charge is made. The interface is in Hebrew.</p>
+
+<a class="next" href="orchot.html"><span>Next project</span><b>Orchot Innovation</b></a>
+</div>
+</main>
+
+<dialog id="viewer" aria-labelledby="viewer-t">
+  <div class="bar"><p id="viewer-t"></p><button type="button" id="viewer-x">Close</button></div>
+  <div id="viewer-b"></div>
+</dialog>
+<script src="../script.js"></script>
+</body>
+</html>

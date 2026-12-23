@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matchmaking Manager | Sara Getzel</title>
+<meta name="description" content="A Windows app that keeps a matchmaker’s candidates in one place and suggests matches.">
+<meta property="og:title" content="Matchmaking Manager | Sara Getzel">
+<meta property="og:description" content="A Windows app that keeps a matchmaker’s candidates in one place and suggests matches.">
+<meta property="og:image" content="https://sarigetsel.github.io/portfolio/assets/shots/matchmaking-1.jpg">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="../index.html">Sara Getzel</a>
+  <nav aria-label="Main">
+    <a href="../index.html#experience">Experience</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main class="case" id="main">
+<div class="lead"><div class="wrap">
+  <a class="back" href="../index.html#matchmaking">Back to all projects</a>
+  <h1>Matchmaking Manager</h1>
+  <p class="intro">A Windows app that keeps a matchmaker’s candidates in one place and suggests matches.</p>
+  <p class="actions"><a href="../assets/video/matchmaking-promo.mp4" data-video="Promo video">Promo video</a><a href="../assets/docs/matchmaking-install-guide.html" target="_blank" rel="noopener">Installation guide</a><a href="../assets/docs/matchmaking-install-guide.pdf" target="_blank" rel="noopener">Guide as PDF (for filtered internet)</a></p>
+</div></div>
+
+<div class="wrap">
+<div class="stage"><video class="film" data-auto data-sound controls muted playsinline preload="none" poster="../assets/shots/matchmaking-1.jpg" width="1600" height="900" aria-label="Matchmaking Manager video"><source src="../assets/video/matchmaking-tour.mp4" type="video/mp4"></video></div>
+
+<div class="about">
+  <section>
+    <h2>Overview</h2>
+    <p>Matchmakers often work with paper notes, spreadsheets and memory. This app gives them one organized list of candidates, suggests suitable matches, and follows every proposal from the first call to the result.</p>
+    <p>The information is very personal, so privacy shaped the whole design. The app has no server and does not send data anywhere.</p>
+  </section>
+  <dl class="facts">
+    <dt>Type</dt><dd>Commercial desktop app</dd>
+    <dt>Platform</dt><dd>Windows 10 and 11, works offline</dd>
+    <dt>Stack</dt><dd>Electron, JavaScript, Node.js</dd>
+  </dl>
+</div>
+
+<section>
+  <h2>How it works</h2>
+  <ol class="flow"><li>Import or paste details</li><li>Candidate profile</li><li>Match score with reasons</li><li>Proposal</li><li>Follow-up</li></ol>
+</section>
+
+<section>
+  <h2>What I built</h2>
+  <div class="built">
+    <div><h3>Match scoring</h3><p>Scores every pair by age, height, community, style and preferences, and explains the score in words.</p></div>
+    <div><h3>Adjustable rules</h3><p>The matchmaker can keep the automatic rules or change them.</p></div>
+    <div><h3>Import from Excel</h3><p>Recognizes the columns and warns about people who are already in the system.</p></div>
+    <div><h3>Reading a résumé</h3><p>Paste a résumé and the form fills itself in, with the filled fields marked for review.</p></div>
+    <div><h3>Encryption</h3><p>AES-256-GCM, with a key that is protected by the password and tied to the computer. A recovery key can restore the data on a new one.</p></div>
+    <div><h3>Licensing and backups</h3><p>Signed activation codes for one computer, with 30 daily and 12 monthly backups.</p></div>
+  </div>
+</section>
+
+<p class="note end">All the people shown in the video are fictional. The interface is in Hebrew.</p>
+
+<a class="next" href="zimmermatch.html"><span>Next project</span><b>ZimmerMatch</b></a>
+</div>
+</main>
+
+<dialog id="viewer" aria-labelledby="viewer-t">
+  <div class="bar"><p id="viewer-t"></p><button type="button" id="viewer-x">Close</button></div>
+  <div id="viewer-b"></div>
+</dialog>
+<script src="../script.js"></script>
+</body>
+</html>
